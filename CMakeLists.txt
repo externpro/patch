@@ -15,9 +15,7 @@ if(WIN32 AND NOT UNIX)
     INSTALL_COMMAND ""
     )
   string(JOIN "\n" EXT3 # NOTE: --binary so it can handle line ending character issue
-    "set(PATCH_EXE $<TARGET_FILE:patch::patcz>)"
-    "list(APPEND reqVars PATCH_EXE)"
-    "set(PATCH_CMD \${PATCH_EXE} --binary)"
+    "set(PATCH_CMD $<TARGET_FILE:patch::patcz> --binary)"
     "list(APPEND reqVars PATCH_CMD)"
     ""
     )
@@ -35,9 +33,7 @@ else()
     TEST_AFTER_INSTALL TRUE
     )
   string(JOIN "\n" EXT4
-    "set(PATCH_EXE $<TARGET_FILE:patch::patcz>)"
-    "list(APPEND reqVars PATCH_EXE)"
-    "set(PATCH_CMD \${PATCH_EXE})"
+    "set(PATCH_CMD $<TARGET_FILE:patch::patcz>)"
     "list(APPEND reqVars PATCH_CMD)"
     ""
     )
