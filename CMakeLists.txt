@@ -14,8 +14,9 @@ if(WIN32 AND NOT UNIX)
       <SOURCE_DIR>/msys-2.0.dll <INSTALL_DIR>/bin/
     INSTALL_COMMAND ""
     )
-  set(patchExe bin/patcz)
   string(JOIN "\n" EXT3 # NOTE: --binary so it can handle line ending character issue
+    "set(PATCH_EXE $<TARGET_FILE:patch::patcz>)"
+    "list(APPEND reqVars PATCH_EXE)"
     "set(PATCH_CMD \${PATCH_EXE} --binary)"
     "list(APPEND reqVars PATCH_CMD)"
     ""
@@ -33,15 +34,16 @@ else()
       <INSTALL_DIR>/bin/patch <INSTALL_DIR>/bin/patcz
     TEST_AFTER_INSTALL TRUE
     )
-  set(patchExe bin/patcz)
   string(JOIN "\n" EXT4
+    "set(PATCH_EXE $<TARGET_FILE:patch::patcz>)"
+    "list(APPEND reqVars PATCH_EXE)"
     "set(PATCH_CMD \${PATCH_EXE})"
     "list(APPEND reqVars PATCH_CMD)"
     ""
     )
 endif()
-xpExternPackage(
-  EXE_PATH ${patchExe}
+xpPrebuiltComponent(patcz TYPE executable LOCATION bin/patcz)
+xpExternPackage(EXE patcz
   BASE v0 XPDIFF "bin(msw), native(unix)"
   WEB "https://savannah.gnu.org/projects/patch/" UPSTREAM "git.savannah.gnu.org/cgit/patch.git"
   DESC "takes a patch file containing a difference listing produced by the diff program and applies those differences to one or more original files, producing patched versions"
